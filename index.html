@@ -46,6 +46,6 @@ function makeRoom(){phoneRoom=Math.random().toString(36).slice(2,8).toUpperCase(
 function applyBuzz(name){if(!songCurrent)return;document.querySelectorAll('#buzzers button').forEach(x=>x.disabled=true);document.getElementById('buzzResult').textContent=`🔔 ${name} нажал(а) первым(ой)! Ответ: ${songCurrent}`;showBuzzWinner(name);document.getElementById('songReveal').disabled=false}
 async function sendPhoneBuzz(name){if(!phoneRoom)return;await supa.from('game_events').insert({room_code:phoneRoom,event_type:'buzz',player_name:name,round_id:phoneRound})}
 const oldBuzz=buzz;window.buzz=(name,b)=>{oldBuzz(name,b);sendPhoneBuzz(name)};document.getElementById('phoneStart').onclick=makeRoom;
-const oldNextSong=nextSong;function nextSongWithRoom(){oldNextSong();phoneRound=String(Date.now());if(phoneRoom)supa.from('game_events').insert({room_code:phoneRoom,event_type:'reset',player_name:'TV',round_id:phoneRound})}document.getElementById('songNext').onclick=nextSongWithRoom;document.getElementById('newSong').onclick=nextSongWithRoom;
+const oldNextSong=nextSong;function nextSongWithRoom(){if(!songOrder.length){songOrder=[...songTracks].sort(()=>Math.random()-.5);songPos=-1}oldNextSong();phoneRound=String(Date.now());if(phoneRoom)supa.from('game_events').insert({room_code:phoneRoom,event_type:'reset',player_name:'TV',round_id:phoneRound})}document.getElementById('songNext').onclick=nextSongWithRoom;document.getElementById('newSong').onclick=nextSongWithRoom;
 
 </script></body></html>
